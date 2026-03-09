@@ -14,7 +14,7 @@ describe("formatMediaUnderstandingBody", () => {
         },
       ],
     });
-    expect(body).toBe("[Audio]\nTranscript:\nhello world");
+    expect(body).toBe("[Audio]\n> hello world");
   });
 
   it("includes user text when body is meaningful", () => {
@@ -29,7 +29,7 @@ describe("formatMediaUnderstandingBody", () => {
         },
       ],
     });
-    expect(body).toBe("[Audio]\nUser text:\ncaption here\nTranscript:\ntranscribed");
+    expect(body).toBe("[Audio]\nUser text:\ncaption here\n> transcribed");
   });
 
   it("strips leading media placeholders from user text", () => {
@@ -44,7 +44,7 @@ describe("formatMediaUnderstandingBody", () => {
         },
       ],
     });
-    expect(body).toBe("[Audio]\nUser text:\ncaption here\nTranscript:\ntranscribed");
+    expect(body).toBe("[Audio]\nUser text:\ncaption here\n> transcribed");
   });
 
   it("keeps user text once when multiple outputs exist", () => {
@@ -68,7 +68,7 @@ describe("formatMediaUnderstandingBody", () => {
     expect(body).toBe(
       [
         "User text:\ncaption here",
-        "[Audio]\nTranscript:\naudio text",
+        "[Audio]\n> audio text",
         "[Video]\nDescription:\nvideo text",
       ].join("\n\n"),
     );

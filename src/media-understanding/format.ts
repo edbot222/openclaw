@@ -25,7 +25,13 @@ function formatSection(
   if (userText) {
     lines.push(`User text:\n${userText}`);
   }
-  lines.push(`${kind}:\n${text}`);
+  // Format transcripts with WhatsApp quote syntax (>) for audio
+  if (kind === "Transcript") {
+    const quotedLines = text.split("\n").map(line => `> ${line}`).join("\n");
+    lines.push(quotedLines);
+  } else {
+    lines.push(`${kind}:\n${text}`);
+  }
   return lines.join("\n");
 }
 

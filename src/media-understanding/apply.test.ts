@@ -279,7 +279,8 @@ describe("applyMediaUnderstanding", () => {
     expectTranscriptApplied({
       ctx,
       transcript: "transcribed text",
-      body: "[Audio]\nTranscript:\ntranscribed text",
+      body: "[Audio]
+> transcribed text",
       commandBody: "transcribed text",
     });
     expect((ctx as unknown as { BodyForAgent?: string }).BodyForAgent).toBe(ctx.Body);
@@ -299,7 +300,8 @@ describe("applyMediaUnderstanding", () => {
 
     expect(result.appliedAudio).toBe(true);
     expect(result.appliedFile).toBe(false);
-    expect(ctx.Body).toBe("[Audio]\nTranscript:\ntranscribed text");
+    expect(ctx.Body).toBe("[Audio]
+> transcribed text");
     expect(ctx.Body).not.toContain("<file");
   });
 
@@ -318,7 +320,7 @@ describe("applyMediaUnderstanding", () => {
     expectTranscriptApplied({
       ctx,
       transcript: "transcribed text",
-      body: "[Audio]\nUser text:\n/capture status\nTranscript:\ntranscribed text",
+      body: "[Audio]\nUser text:\n/capture status\n> transcribed text",
       commandBody: "/capture status",
     });
     expect(ctx.CommandAuthorized).toBe(false);
@@ -360,7 +362,8 @@ describe("applyMediaUnderstanding", () => {
 
     expect(result.appliedAudio).toBe(true);
     expect(ctx.Transcript).toBe("remote transcript");
-    expect(ctx.Body).toBe("[Audio]\nTranscript:\nremote transcript");
+    expect(ctx.Body).toBe("[Audio]
+> remote transcript");
   });
 
   it("transcribes WhatsApp audio with parameterized MIME despite casing/whitespace", async () => {
@@ -394,7 +397,8 @@ describe("applyMediaUnderstanding", () => {
 
     expect(result.appliedAudio).toBe(true);
     expect(ctx.Transcript).toBe("whatsapp transcript");
-    expect(ctx.Body).toBe("[Audio]\nTranscript:\nwhatsapp transcript");
+    expect(ctx.Body).toBe("[Audio]
+> whatsapp transcript");
   });
 
   it("skips URL-only audio when remote file is too small", async () => {
@@ -510,7 +514,8 @@ describe("applyMediaUnderstanding", () => {
 
     expect(result.appliedAudio).toBe(true);
     expect((ctx as unknown as { Transcript?: string }).Transcript).toBe("cli transcript");
-    expect(ctx.Body).toBe("[Audio]\nTranscript:\ncli transcript");
+    expect(ctx.Body).toBe("[Audio]
+> cli transcript");
   });
 
   it("reads parakeet-mlx transcript from output-dir txt file", async () => {
@@ -548,7 +553,8 @@ describe("applyMediaUnderstanding", () => {
 
     expect(result.appliedAudio).toBe(true);
     expect(ctx.Transcript).toBe("parakeet transcript");
-    expect(ctx.Body).toBe("[Audio]\nTranscript:\nparakeet transcript");
+    expect(ctx.Body).toBe("[Audio]
+> parakeet transcript");
   });
 
   it("falls back to stdout for parakeet-mlx when output format is not txt", async () => {
@@ -586,7 +592,8 @@ describe("applyMediaUnderstanding", () => {
 
     expect(result.appliedAudio).toBe(true);
     expect(ctx.Transcript).toBe("stdout transcript");
-    expect(ctx.Body).toBe("[Audio]\nTranscript:\nstdout transcript");
+    expect(ctx.Body).toBe("[Audio]
+> stdout transcript");
   });
 
   it("auto-detects sherpa for audio when binary and model files are available", async () => {
@@ -840,7 +847,7 @@ describe("applyMediaUnderstanding", () => {
     expect(result.appliedAudio).toBe(true);
     expect(ctx.Transcript).toBe("Audio 1:\nnote-a.ogg\n\nAudio 2:\nnote-b.ogg");
     expect(ctx.Body).toBe(
-      ["[Audio 1/2]\nTranscript:\nnote-a.ogg", "[Audio 2/2]\nTranscript:\nnote-b.ogg"].join("\n\n"),
+      ["[Audio 1/2]\n> note-a.ogg", "[Audio 2/2]\n> note-b.ogg"].join("\n\n"),
     );
   });
 
@@ -894,7 +901,8 @@ describe("applyMediaUnderstanding", () => {
     expect(ctx.Body).toBe(
       [
         "[Image]\nDescription:\nimage ok",
-        "[Audio]\nTranscript:\naudio ok",
+        "[Audio]
+> audio ok",
         "[Video]\nDescription:\nvideo ok",
       ].join("\n\n"),
     );

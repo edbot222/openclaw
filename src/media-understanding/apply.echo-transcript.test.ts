@@ -203,7 +203,7 @@ describe("applyMediaUnderstanding – echo transcript", () => {
     expect(callArgs.to).toBe("+10000000001");
     expect(callArgs.accountId).toBe("acc1");
     expect(callArgs.payloads).toHaveLength(1);
-    expect(callArgs.payloads[0].text).toBe('📝 "hello world"');
+    expect(callArgs.payloads[0].text).toBe('> hello world');
   });
 
   it("uses custom echoFormat when provided", async () => {
